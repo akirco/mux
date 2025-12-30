@@ -1,10 +1,10 @@
 {
   "name": "mux",
-  "module": "src/index.tsx",
+  "module": "src/main.tsx",
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "bun run --watch src/index.tsx"
+    "dev": "bun run --watch src/main.tsx"
   },
   "devDependencies": {
     "@types/bun": "latest"
