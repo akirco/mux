@@ -17,35 +17,14 @@ export function RootLayout() {
 
   return (
     <box flexDirection="column" flexGrow={1}>
-      {/* Header */}
-      <box
-        flexDirection="row"
-        justifyContent="space-between"
-        paddingLeft={1}
-        paddingRight={1}
-        borderStyle="single"
-        border={["bottom"]}
-      >
-        <text attributes={TextAttributes.BOLD}>React Router Demo</text>
-        <text attributes={TextAttributes.DIM}>
-          Current: {location.pathname}
-        </text>
-      </box>
-
-      {/* Main content area */}
-      <box flexGrow={1} padding={1}>
-        <Outlet />
-      </box>
-
-      {/* Footer navigation */}
       <box
         flexDirection="row"
         justifyContent="center"
         gap={2}
-        paddingTop={1}
+        paddingTop={0}
         paddingBottom={1}
         borderStyle="single"
-        border={["top"]}
+        border={["bottom"]}
       >
         <text
           attributes={
@@ -75,6 +54,10 @@ export function RootLayout() {
           [3] Settings
         </text>
         <text attributes={TextAttributes.DIM}>[q] Quit</text>
+      </box>
+      {/* Main content area */}
+      <box flexGrow={1} padding={1}>
+        <Outlet />
       </box>
     </box>
   );
