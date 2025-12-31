@@ -1,6 +1,6 @@
 import { TextAttributes } from "@opentui/core";
 
-export function Home() {
+export function Overview() {
   return (
     <box alignItems="center" justifyContent="center" flexGrow={1}>
       <box justifyContent="center" alignItems="flex-end">

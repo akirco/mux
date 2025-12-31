@@ -1,5 +1,9 @@
 export { RootLayout } from "./layout/RootLayout";
-export { Home } from "./screens/Home";
 export { About } from "./screens/About";
-export { Settings } from "./screens/Settings";
+export { Connections } from "./screens/Connections";
+export { Logs } from "./screens/Logs";
 export { NotFound } from "./screens/NotFound";
+export { Overview } from "./screens/Overview";
+export { Proxies } from "./screens/Proxies";
+export { Rules } from "./screens/Rules";
+export { Settings } from "./screens/Settings";
