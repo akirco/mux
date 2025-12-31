@@ -52,17 +52,24 @@ export function Navbar() {
       borderColor={"gray"}
     >
       {routes.map((route, index) => (
-        <text
+        <box
           key={index}
-          fg={path.pathname === route.path ? "blue" : "white"}
-          attributes={
-            path.pathname === route.path
-              ? TextAttributes.BOLD
-              : TextAttributes.NONE
-          }
+          paddingLeft={1}
+          paddingRight={1}
+          onMouseDown={() => navigate(route.path)}
         >
-          {route.icon}
-        </text>
+          <text
+            key={index}
+            fg={path.pathname === route.path ? "blue" : "white"}
+            attributes={
+              path.pathname === route.path
+                ? TextAttributes.BOLD
+                : TextAttributes.NONE
+            }
+          >
+            {route.icon}
+          </text>
+        </box>
       ))}
     </box>
   );
