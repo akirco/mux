@@ -3,6 +3,8 @@ export type LogLevel = "info" | "debug" | "warning" | "error";
 export interface TrafficInfo {
   up: number; // kbps
   down: number; // kbps
+  upTotal?: number; // 总上传字节数
+  downTotal?: number; // 总下载字节数
 }
 
 export interface MemoryInfo {

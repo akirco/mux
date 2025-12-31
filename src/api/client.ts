@@ -82,41 +82,9 @@ export class MihomoClient {
 
   // ==================== 日志 ====================
 
-  /**
-   * GET /logs
-   * 获取实时日志
-   */
-  async getLogs(): Promise<LogEntry[]> {
-    return this.request<LogEntry[]>("GET", "/logs");
-  }
-
-  /**
-   * GET /logs?level=log_level
-   * 获取指定等级日志
-   */
-  async getLogsByLevel(level: LogLevel): Promise<LogEntry[]> {
-    return this.request<LogEntry[]>("GET", "/logs", { query: { level } });
-  }
-
   // ==================== 流量信息 ====================
 
-  /**
-   * GET /traffic
-   * 获取实时流量，单位 kbps
-   */
-  async getTraffic(): Promise<TrafficInfo> {
-    return this.request<TrafficInfo>("GET", "/traffic");
-  }
-
   // ==================== 内存信息 ====================
-
-  /**
-   * GET /memory
-   * 获取实时内存占用，单位 kb
-   */
-  async getMemory(): Promise<MemoryInfo> {
-    return this.request<MemoryInfo>("GET", "/memory");
-  }
 
   // ==================== 版本信息 ====================
 
@@ -476,5 +444,89 @@ export class MihomoClient {
    */
   getPprofUrl(): string {
     return `${this.baseUrl}/debug/pprof`;
+  }
+
+  // ==================== 流式请求 ====================
+
+  /**
+   * 发起流式请求，返回原始Response对象，调用方自己处理流式响应
+   */
+  private async streamRequest(
+    path: string,
+    options?: {
+      query?: Record<string, string | number | boolean | undefined>;
+    }
+  ): Promise<Response> {
+    const { query } = options ?? {};
+
+    const url = new URL(path, this.baseUrl);
+    if (query) {
+      for (const [key, value] of Object.entries(query)) {
+        if (value === undefined) continue;
+        url.searchParams.set(key, String(value));
+      }
+    }
+
+    const init: RequestInit = {
+      method: "GET",
+      headers: this.headers,
+    };
+
+    const res = await fetch(url.toString(), init);
+    if (!res.ok) {
+      throw new Error(
+        `Mihomo API error: ${res.status} ${res.statusText} for GET ${path}`
+      );
+    }
+
+    return res;
+  }
+
+  // ==================== 流式日志 ====================
+
+  /**
+   * GET /logs
+   * 获取实时日志流，返回原始Response对象
+   */
+  async streamLogs(): Promise<Response> {
+    return this.streamRequest("/logs");
+  }
+
+  /**
+   * GET /logs?level=log_level
+   * 获取指定等级日志流，返回原始Response对象
+   */
+  async streamLogsByLevel(level: LogLevel): Promise<Response> {
+    return this.streamRequest("/logs", { query: { level } });
+  }
+
+  // ==================== 流式流量信息 ====================
+
+  /**
+   * GET /traffic
+   * 获取实时流量流，返回原始Response对象
+   */
+  async streamTraffic(): Promise<Response> {
+    return this.streamRequest("/traffic");
+  }
+
+  // ==================== 流式内存信息 ====================
+
+  /**
+   * GET /memory
+   * 获取实时内存占用流，返回原始Response对象
+   */
+  async streamMemory(): Promise<Response> {
+    return this.streamRequest("/memory");
+  }
+
+  // ==================== 流式连接信息 ====================
+
+  /**
+   * GET /connections
+   * 获取实时连接信息流，返回原始Response对象
+   */
+  async streamConnections(): Promise<Response> {
+    return this.streamRequest("/connections");
   }
 }
