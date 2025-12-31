@@ -173,9 +173,7 @@ export function States() {
     <box
       justifyContent="space-around"
       alignItems="center"
-      backgroundColor={"#96DF8B"}
-      border={["bottom", "top"]}
-      borderColor={"gray"}
+      backgroundColor={"#132325"}
       padding={1}
       gap={1}
       width={"100%"}
@@ -185,7 +183,7 @@ export function States() {
         <text fg="gray" attributes={TextAttributes.DIM}>
           Upload
         </text>
-        <text fg="black" attributes={TextAttributes.BOLD}>
+        <text fg="white" attributes={TextAttributes.BOLD}>
           {traffic.up} KB/s
         </text>
       </box>
@@ -193,7 +191,7 @@ export function States() {
         <text fg="gray" attributes={TextAttributes.DIM}>
           Download
         </text>
-        <text fg="black" attributes={TextAttributes.BOLD}>
+        <text fg="white" attributes={TextAttributes.BOLD}>
           {traffic.down} KB/s
         </text>
       </box>
@@ -201,7 +199,7 @@ export function States() {
         <text fg="gray" attributes={TextAttributes.DIM}>
           Upload Total{" "}
         </text>
-        <text fg="black" attributes={TextAttributes.BOLD}>
+        <text fg="white" attributes={TextAttributes.BOLD}>
           {formatBytes(traffic.upTotal ?? 0)}
         </text>
       </box>
@@ -209,7 +207,7 @@ export function States() {
         <text fg="gray" attributes={TextAttributes.DIM}>
           Download Total
         </text>
-        <text fg="black" attributes={TextAttributes.BOLD}>
+        <text fg="white" attributes={TextAttributes.BOLD}>
           {formatBytes(traffic.downTotal ?? 0)}
         </text>
       </box>
@@ -217,7 +215,7 @@ export function States() {
         <text fg="gray" attributes={TextAttributes.DIM}>
           Memory
         </text>
-        <text fg="black" attributes={TextAttributes.BOLD}>
+        <text fg="white" attributes={TextAttributes.BOLD}>
           {formatMemory(memory.inuse)}
         </text>
       </box>
@@ -225,7 +223,7 @@ export function States() {
         <text fg="gray" attributes={TextAttributes.DIM}>
           Connections
         </text>
-        <text fg="black" attributes={TextAttributes.BOLD}>
+        <text fg="white" attributes={TextAttributes.BOLD}>
           {connections.connections?.length ?? 0}
         </text>
       </box>

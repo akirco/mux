@@ -48,6 +48,7 @@ export function Navbar() {
       paddingTop={0}
       paddingBottom={0}
       borderStyle="single"
+      backgroundColor={"#0E181A"}
       border={["bottom", "top"]}
       borderColor={"gray"}
     >

@@ -3,7 +3,7 @@ import { Navbar } from "./Navbar";
 
 export function RootLayout() {
   return (
-    <box flexDirection="column" flexGrow={1}>
+    <box flexDirection="column" flexGrow={1} padding={1}>
       {/* Navigation bar */}
       <Navbar />
       {/* Main content area */}
