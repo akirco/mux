@@ -1,6 +1,12 @@
-# React + React Router
+# mux - mihomo tui
+
+> its in development,welcome to develop with me.
 
 An [OpenTUI](https://opentui.com) example using React with [React Router v7](https://reactrouter.com/).
+
+## Overview
+
+![](./mux.png)
 
 ## Quick Start
 
