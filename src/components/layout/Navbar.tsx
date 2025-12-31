@@ -60,7 +60,7 @@ export function Navbar() {
         >
           <text
             key={index}
-            fg={path.pathname === route.path ? "blue" : "white"}
+            fg={path.pathname === route.path ? "cyan" : "white"}
             attributes={
               path.pathname === route.path
                 ? TextAttributes.BOLD

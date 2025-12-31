@@ -1,2 +1,7 @@
+import { MihomoClient } from "./client";
+
 export * from "./types";
-export { MihomoClient } from "./client";
+
+const mihomo = new MihomoClient();
+
+export default mihomo;

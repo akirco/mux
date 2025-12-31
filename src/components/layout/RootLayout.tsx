@@ -7,7 +7,7 @@ export function RootLayout() {
       {/* Navigation bar */}
       <Navbar />
       {/* Main content area */}
-      <box flexGrow={1} padding={1}>
+      <box flexGrow={1} padding={0}>
         <Outlet />
       </box>
     </box>
